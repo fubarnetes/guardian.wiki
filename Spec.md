@@ -23,6 +23,7 @@ Contrary to [libjail-rs], _guardian_ is **stateful**.
 _Guardian_ keeps the following state:
 * the `jid`'s of _guardian_-managed jails.
 * the `pid`'s of processes spawned within jails.
+* the **hooks** registered for each jail
 
 # Interfaces
 
