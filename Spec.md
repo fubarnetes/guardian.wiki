@@ -52,8 +52,15 @@ _Guardian_ provides the following client interfaces for this daemon:
 ## Executable
 
 ## REST API
-There shall be a daemon providing a REST API to interact with jails.
-* Hooks can be added as webhooks
+There shall be a daemon providing a REST API to interact with jails, while allowing only hooks via the webhook executor.
+
+# Security considerations.
+
+The daemon has to run as `root` to spawn jails. **Hooks may run as `root` in the host context.**
+Communication via the domain socket may therefore allow code execution as `root` and therefore allow privilege escalation. Therefore domain socket *must* be owned by `root` and have `600` permissions by default.
+
+The REST API server runs shall run as an unprivileged user, and in a dedicated group. In this case, the unix domain socket's permissions should be changed to `660` in the service startup script. The group the REST API server runs is therefore equivalent to `wheel`.
+The REST API server shall not allow any hooks that execute user-provided code as `root`.
 
 [libjail-rs]: https://github.com/fubarnetes/libjail-rs
 [waitid(2)]: https://www.freebsd.org/cgi/man.cgi?query=waitid&manpath=FreeBSD+12.0-RELEASE+and+Ports
