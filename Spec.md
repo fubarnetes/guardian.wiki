@@ -25,10 +25,11 @@ The `pre-create` and `post-create-host` hooks are called with a reference to the
 
 #### Pre-defined Hooks
 For convenience, pre-defined hook implementations shall be provided for:
-   * **network** setup and teardown
-   * **filesystem** setup and teardown
+   * **network** setup and teardown hooks
+   * **filesystem** setup and teardown hooks
    * **executing** a process inside the jail context
    * **jail restart** by defining a post-shutdown hook
+   * **command executor** execute arbitrary commands
 
 ## State
 Contrary to [libjail-rs], _guardian_ is **stateful**.
