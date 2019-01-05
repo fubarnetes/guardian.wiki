@@ -8,6 +8,8 @@ _Guardian_ manages the lifetime of **non-persistent** jails. In scope for **Guar
 * **hooks**
 
 ### State Machine
+![state machine](https://raw.githubusercontent.com/fubarnetes/guardian/master/docs/state_machine.svg)
+
 The lifetime of a Jail is modelled using the following state machine:
 * `configured`: `pre-create` hooks are called, then
   * if successful, start jail with `persist` option and transition to `-> created`
