@@ -1,35 +1,52 @@
-# Runtime model
-
-## Scope
+# Scope
 
 _Guardian_ manages the lifetime of **non-persistent** jails. In scope for **Guardian** is:
 * **jail setup** via [libjail-rs]
 * in-jail **process spawning** and **process supervision**
 * **hooks**
 
-### State Machine
+# Runtime model
+
+## Daemon
+During of the first _guardian_ managed-jail, guardian starts a **daemon** that keeps state and waits on jail processes using [waitid(2)] with `P_JAILID`. This daemon opens a **domain socket** for communication. Further interaction happens via this socket.
+
+## State Machine
+The lifetime of a single jail is shown in the following state diagram:
 ![state machine](https://raw.githubusercontent.com/fubarnetes/guardian/master/docs/state_machine.svg)
 
-### Hooks
+## Hooks
 Hooks provide a flexible framework to implement things such as jail restart, by implementing a `post-shutdown` hook that starts a new jail.
 
-#### Synopsis
-The following hooks shall be provided:
+Hooks consist of:
+  * The hooked event
+  * A hook executor
+  * additional parameters for the executor
+
+Hooks for the `pre-create` and `post-create-host` events are called with a reference to the jail and may operate on it.
+
+### Events
+The following events shall be hookable:
   * `pre-create(stopped_jail)` in host context.
   * `post-create-host(started_jail)` in host context
   * `post-create-jail()` in jail context
   * `post-terminate()` in host context
   * `failed()` in host context
 
-The `pre-create` and `post-create-host` hooks are called with a reference to the jail and may operate on it.
-There shall be a daemon providing a REST API to interact with jails, while allowing only hooks via the webhook executor.
-#### Hook executors
+### Hook executors
+The following base executors shall be provided:
    * **command executor** execute arbitrary commands (_potentially dangerous when setup by unprivileged users_)
-   * **dyld caller**: call a callback from a dynamically loaded shared object (_potentially dangerous when setup by unprivileged users_)
    * **jailed command executor** execute arbitrary commands in the jail with a sanitized environment.
-   * **webhook notifier**: call a webhook 
+   * **lua executor**: run a lua script
+   * **dyld caller**: call a callback from a dynamically loaded shared object (_potentially dangerous when setup by unprivileged users_)
+   * **webhook notifier**: call a webhook
 
-#### Pre-defined Hooks
+Within the execution context of a hook, the jail state may be introspected and manipulated. This includes, but is not limited to adding or removing other hooks.
+
+Hook executors may be marked as `safe`. Hook executors marked as `safe` may only add hooks with `safe` exececutors to the jail, but may not mark other hook executors as `safe`. The `safe`ness of base executors cannot be changed. Hook executors not marked `safe` are `privileged`.
+
+Additional executors may be defined globally for all future spawned jails via the daemon domain socket or locally within the lifetime of a jail by privileged executors. This is a privileged operation, and may not be performed by `safe` executors.
+
+### Pre-defined Hooks
 For convenience, pre-defined hook implementations shall be provided for:
    * **network** setup and teardown hooks
    * **filesystem** setup and teardown hooks
@@ -45,10 +62,7 @@ _Guardian_ keeps the following state:
 
 # Interfaces
 
-## Daemon
-During of the first _guardian_ managed-jail, guardian starts a **daemon** that keeps state and waits on jail processes using [waitid(2)] with `P_JAILID`. This daemon opens a **domain socket** for communication. Further interaction happens via this socket.
-
-_Guardian_ provides the following client interfaces for this daemon:
+_Guardian_ provides the following client interfaces for the daemon:
 
 ## Library
 
