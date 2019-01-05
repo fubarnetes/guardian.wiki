@@ -6,17 +6,21 @@ _Guardian_ manages the lifetime of **non-persistent** jails. In scope for **Guar
 * **jail setup** via [libjail-rs]
 * in-jail **process spawning** and **process supervision**
 * **hooks**:
-  * _pre-create_ in host context
-  * _post-create_ in host context
-  * _post-create_ in jail context
-  * _post-shutdown_ in host context
+  * `pre-create(stopped_jail)` in host context.
+  * `post-create-host(started_jail)` in host context
+  * `post-create-jail` in jail context
+  * `post-shutdown` in host context
 
 ### Hooks
+Hooks provide a flexible framework to implement things such as jail restart, by implementing a `post-shutdown` hook that starts a new jail.
+
 For convenience, pre-defined hook implementations shall be provided for:
    * **network** setup and teardown
    * **filesystem** setup and teardown
+   * **executing** a process inside the jail context
+   * **jail restart** by defining a post-shutdown hook
 
-Hooks provide a flexible framework to implement things such as jail restart, by implementing a _post-shutdown_ hook that starts a new jail.
+The `pre-create` and `post-create-host` hooks are called with a reference to the jail and may operate on it.
 
 ## State
 Contrary to [libjail-rs], _guardian_ is **stateful**.
