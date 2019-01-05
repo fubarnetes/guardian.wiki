@@ -22,6 +22,12 @@ The following hooks shall be provided:
   * `failed()` in host context
 
 The `pre-create` and `post-create-host` hooks are called with a reference to the jail and may operate on it.
+There shall be a daemon providing a REST API to interact with jails, while allowing only hooks via the webhook executor.
+#### Hook executors
+   * **command executor** execute arbitrary commands (_potentially dangerous when setup by unprivileged users_)
+   * **dyld caller**: call a callback from a dynamically loaded shared object (_potentially dangerous when setup by unprivileged users_)
+   * **jailed command executor** execute arbitrary commands in the jail with a sanitized environment.
+   * **webhook notifier**: call a webhook 
 
 #### Pre-defined Hooks
 For convenience, pre-defined hook implementations shall be provided for:
@@ -29,9 +35,6 @@ For convenience, pre-defined hook implementations shall be provided for:
    * **filesystem** setup and teardown hooks
    * **executing** a process inside the jail context
    * **jail restart** by defining a post-shutdown hook
-   * **command executor** execute arbitrary commands
-   * **webhook notifier**
-   * **dyld caller**: call a callback from a dynamically loaded shared object
 
 ## State
 Contrary to [libjail-rs], _guardian_ is **stateful**.
