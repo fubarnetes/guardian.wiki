@@ -29,13 +29,15 @@ _Guardian_ keeps the following state:
 ## Daemon
 During of the first _guardian_ managed-jail, guardian starts a **daemon** that keeps state and waits on jail processes using [waitid(2)] with `P_JAILID`. This daemon opens a **domain socket** for communication. Further interaction happens via this socket.
 
-**Guardian** provides the following client interfaces for this daemon:
+_Guardian_ provides the following client interfaces for this daemon:
 
 ## Library
 
 ## Executable
 
 ## REST API
+There shall be a daemon providing a REST API to interact with jails.
+* Hooks can be added as webhooks
 
 [libjail-rs]: https://github.com/fubarnetes/libjail-rs
 [waitid(2)]: https://www.freebsd.org/cgi/man.cgi?query=waitid&manpath=FreeBSD+12.0-RELEASE+and+Ports
