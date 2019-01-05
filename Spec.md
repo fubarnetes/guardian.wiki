@@ -18,7 +18,8 @@ The following hooks shall be provided:
   * `pre-create(stopped_jail)` in host context.
   * `post-create-host(started_jail)` in host context
   * `post-create-jail()` in jail context
-  * `post-shutdown()` in host context
+  * `post-terminate()` in host context
+  * `failed()` in host context
 
 The `pre-create` and `post-create-host` hooks are called with a reference to the jail and may operate on it.
 
