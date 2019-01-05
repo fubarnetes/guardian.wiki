@@ -30,6 +30,7 @@ For convenience, pre-defined hook implementations shall be provided for:
    * **executing** a process inside the jail context
    * **jail restart** by defining a post-shutdown hook
    * **command executor** execute arbitrary commands
+   * **webhook notifier**
 
 ## State
 Contrary to [libjail-rs], _guardian_ is **stateful**.
