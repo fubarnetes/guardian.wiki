@@ -15,7 +15,7 @@ _Guardian_ keeps the following state:
 
 # Interfaces
 
-Upon creation of the first _guardian_ managed-jail, guardian starts a daemon that waits on jail processes using [waitid(2)] with `P_JAILID`. 
+Upon creation of the first _guardian_ managed-jail, guardian starts a **daemon** that keeps state and waits on jail processes using [waitid(2)] with `P_JAILID`. This daemon opens a **domain socket** for communication.
 
 [libjail-rs]: https://github.com/fubarnetes/libjail-rs
 [waitid(2)]: https://www.freebsd.org/cgi/man.cgi?query=waitid&manpath=FreeBSD+12.0-RELEASE+and+Ports
