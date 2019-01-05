@@ -5,22 +5,38 @@
 _Guardian_ manages the lifetime of **non-persistent** jails. In scope for **Guardian** is:
 * **jail setup** via [libjail-rs]
 * in-jail **process spawning** and **process supervision**
-* **hooks**:
-  * `pre-create(stopped_jail)` in host context.
-  * `post-create-host(started_jail)` in host context
-  * `post-create-jail` in jail context
-  * `post-shutdown` in host context
+* **hooks**
+
+### State Machine
+The lifetime of a Jail is modelled using the following state machine:
+* `configured`: `pre-create` hooks are called, then
+  * if successful, start jail with `persist` option and transition to `-> created`
+  * if any hook failed, transition to `-> destroyed`
+* `created`: `post-create` hooks are called, then
+  * if all hooks are successful, drop the `persist flag` and transition to -> `running`
+  * if any hook failed, transition to `-> destroyed`
+* `running`: wait on all processes in the Jail, then transition to `-> terminated`
+* `terminated`: `post-terminate` hooks are called, then transition to `-> destroyed`
+* `destroyed`
 
 ### Hooks
 Hooks provide a flexible framework to implement things such as jail restart, by implementing a `post-shutdown` hook that starts a new jail.
 
+#### Synopsis
+The following hooks shall be provided:
+  * `pre-create(stopped_jail)` in host context.
+  * `post-create-host(started_jail)` in host context
+  * `post-create-jail()` in jail context
+  * `post-shutdown()` in host context
+
+The `pre-create` and `post-create-host` hooks are called with a reference to the jail and may operate on it.
+
+#### Pre-defined Hooks
 For convenience, pre-defined hook implementations shall be provided for:
    * **network** setup and teardown
    * **filesystem** setup and teardown
    * **executing** a process inside the jail context
    * **jail restart** by defining a post-shutdown hook
-
-The `pre-create` and `post-create-host` hooks are called with a reference to the jail and may operate on it.
 
 ## State
 Contrary to [libjail-rs], _guardian_ is **stateful**.
