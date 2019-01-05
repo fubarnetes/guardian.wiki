@@ -10,17 +10,6 @@ _Guardian_ manages the lifetime of **non-persistent** jails. In scope for **Guar
 ### State Machine
 ![state machine](https://raw.githubusercontent.com/fubarnetes/guardian/master/docs/state_machine.svg)
 
-The lifetime of a Jail is modelled using the following state machine:
-* `configured`: `pre-create` hooks are called, then
-  * if successful, start jail with `persist` option and transition to `-> created`
-  * if any hook failed, transition to `-> destroyed`
-* `created`: `post-create` hooks are called, then
-  * if all hooks are successful, drop the `persist flag` and transition to -> `running`
-  * if any hook failed, transition to `-> destroyed`
-* `running`: wait on all processes in the Jail, then transition to `-> terminated`
-* `terminated`: `post-terminate` hooks are called, then transition to `-> destroyed`
-* `destroyed`
-
 ### Hooks
 Hooks provide a flexible framework to implement things such as jail restart, by implementing a `post-shutdown` hook that starts a new jail.
 
