@@ -36,8 +36,8 @@ Within the execution context of a hook, the jail state may be introspected and m
 > * refuse adding tasks to the currently executing event
 
 Hooks consist of:
-  * The hooked event
-  * A hook executor
+  * The hooked [event](https://github.com/fubarnetes/guardian/wiki/Spec#events)
+  * A hook [executor]()
   * additional parameters for the executor
 
 ### Events
