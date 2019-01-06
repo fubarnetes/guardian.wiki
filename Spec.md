@@ -105,6 +105,6 @@ The REST API server runs shall run as an unprivileged user, and in a dedicated g
 The REST API server shall not allow any hooks that execute user-provided code as `root`.
 
 [command executor]: https://github.com/fubarnetes/guardian/wiki/CommandExecutor
-[webhook executor]: https://github.com/fubarnetes/guardian/wiki/WebhookExecutor
+[webhook notifier]: https://github.com/fubarnetes/guardian/wiki/WebhookExecutor
 [libjail-rs]: https://github.com/fubarnetes/libjail-rs
 [waitid(2)]: https://www.freebsd.org/cgi/man.cgi?query=waitid&manpath=FreeBSD+12.0-RELEASE+and+Ports
