@@ -14,19 +14,31 @@ During of the first _guardian_ managed-jail, guardian starts a **daemon** that k
 The lifetime of a single jail is shown in the following state diagram:
 ![state machine](https://raw.githubusercontent.com/fubarnetes/guardian/master/docs/state_machine.svg)
 
-## Hooks
-Hooks provide a flexible framework to implement things such as jail restart, by implementing a `post-shutdown` hook that starts a new jail.
+## Events and Hooks
+Hooks provide a flexible framework to implement actions to be taken throughout the lifecycle of a jail. The per-jail *guardian* runtime configuration includes an ordered lists of hooks for each event. Hooks are called in the order they are listed in this configuration.
 
-Within the execution context of a hook, the jail state may be introspected and manipulated. This includes, but is not limited to adding or removing other hooks.
+Within the execution context of a hook, the jail state may be introspected and manipulated. This includes, but is not limited to adding or removing other hooks by altering the per-jail configuration. Before entering the execution context of a hook, the hook is removed from the configuration. This ensures backward jumps are not possible, and together with the noncyclicity of the state machine ensure there are no loops.
 
 > **FIXME**: Is hook removal really necessary? find use cases.
+>
+> **CONCERN**: Should a task be able to add further tasks to the currently running event?
+> Consider the following configuration:
+> ```yaml
+> hooks:
+>   pre-create:
+>     - command: foo
+>     - command: bar
+> ```
+> During the execution of `foo`, it prepends itself to the `pre-create` event.
+> Hence, `bar` will never execute, and we are in an endless loop.
+> Possible solutions:
+> * limit the maximum number of tasks executed per event (bad idea)
+> * refuse adding tasks to the currently executing event
 
 Hooks consist of:
   * The hooked event
   * A hook executor
   * additional parameters for the executor
-
-Hooks for the `pre-create` and `post-create-host` events are called with a reference to the jail and may operate on it.
 
 ### Events
 The following events shall be hookable:
