@@ -17,6 +17,10 @@ The lifetime of a single jail is shown in the following state diagram:
 ## Hooks
 Hooks provide a flexible framework to implement things such as jail restart, by implementing a `post-shutdown` hook that starts a new jail.
 
+Within the execution context of a hook, the jail state may be introspected and manipulated. This includes, but is not limited to adding or removing other hooks.
+
+> **FIXME**: Is hook removal really necessary? find use cases.
+
 Hooks consist of:
   * The hooked event
   * A hook executor
@@ -42,8 +46,6 @@ The following base executors may be provided:
    * **lua executor**: run a lua script
    * **python executor** run a python script
    * **dyld caller**: call a callback from a dynamically loaded shared object (_potentially dangerous when setup by unprivileged users_)
-
-Within the execution context of a hook, the jail state may be introspected and manipulated. This includes, but is not limited to adding or removing other hooks.
 
 Hook executors may be marked as `safe`. Hook executors marked as `safe` may only add hooks with `safe` exececutors to the jail, but may not mark other hook executors as `safe`. The `safe`ness of base executors cannot be changed. Hook executors not marked `safe` are `privileged`.
 
