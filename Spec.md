@@ -34,11 +34,14 @@ The following events shall be hookable:
 
 ### Hook executors
 The following base executors shall be provided:
+   * **[webhook notifier]**: call a webhook
    * **[command executor]** execute arbitrary commands (_potentially dangerous when setup by unprivileged users_)
    * **jailed command executor** execute arbitrary commands in the jail with a sanitized environment.
+
+The following base executors may be provided:
    * **lua executor**: run a lua script
+   * **python executor** run a python script
    * **dyld caller**: call a callback from a dynamically loaded shared object (_potentially dangerous when setup by unprivileged users_)
-   * **[webhook notifier]**: call a webhook
 
 Within the execution context of a hook, the jail state may be introspected and manipulated. This includes, but is not limited to adding or removing other hooks.
 
