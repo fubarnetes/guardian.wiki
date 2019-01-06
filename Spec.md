@@ -71,6 +71,31 @@ _Guardian_ provides the following client interfaces for the daemon:
 ## REST API
 There shall be a daemon providing a REST API to interact with jails, while allowing only hooks via the webhook executor.
 
+# Example
+
+**Note**: messages are YAML here, but could be anything. The format isn't specified yet.
+
+
+## Start message
+```yaml
+start:
+- config:
+    path: /path/to/root
+    key: value
+  hooks:
+    pre_create:
+      - command: /bin/mount_filesystems.sh
+      - command: /bin/setup_network.sh
+    post_create_host:
+      - webhook: https://example.com/webhooks/created
+    post_create_jail:
+      - jailed_command: /sbin/init/
+    post_terminate:
+      - webhook: https://example.com/webhooks/created
+      - command: /bin/teardown_jails.sh
+      - command: /bin/teardown_network.sh
+```
+
 # Security considerations.
 
 The daemon has to run as `root` to spawn jails. **Hooks may run as `root` in the host context.**
