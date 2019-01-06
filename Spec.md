@@ -34,7 +34,7 @@ The following events shall be hookable:
 
 ### Hook executors
 The following base executors shall be provided:
-   * **command executor** execute arbitrary commands (_potentially dangerous when setup by unprivileged users_)
+   * **[command executor]** execute arbitrary commands (_potentially dangerous when setup by unprivileged users_)
    * **jailed command executor** execute arbitrary commands in the jail with a sanitized environment.
    * **lua executor**: run a lua script
    * **dyld caller**: call a callback from a dynamically loaded shared object (_potentially dangerous when setup by unprivileged users_)
@@ -104,5 +104,6 @@ Communication via the domain socket may therefore allow code execution as `root`
 The REST API server runs shall run as an unprivileged user, and in a dedicated group. In this case, the unix domain socket's permissions should be changed to `660` in the service startup script. The group the REST API server runs is therefore equivalent to `wheel`.
 The REST API server shall not allow any hooks that execute user-provided code as `root`.
 
+[command executor]: https://github.com/fubarnetes/guardian/wiki/CommandExecutor
 [libjail-rs]: https://github.com/fubarnetes/libjail-rs
 [waitid(2)]: https://www.freebsd.org/cgi/man.cgi?query=waitid&manpath=FreeBSD+12.0-RELEASE+and+Ports
