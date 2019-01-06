@@ -38,7 +38,7 @@ The following base executors shall be provided:
    * **jailed command executor** execute arbitrary commands in the jail with a sanitized environment.
    * **lua executor**: run a lua script
    * **dyld caller**: call a callback from a dynamically loaded shared object (_potentially dangerous when setup by unprivileged users_)
-   * **webhook notifier**: call a webhook
+   * **[webhook notifier]**: call a webhook
 
 Within the execution context of a hook, the jail state may be introspected and manipulated. This includes, but is not limited to adding or removing other hooks.
 
@@ -105,5 +105,6 @@ The REST API server runs shall run as an unprivileged user, and in a dedicated g
 The REST API server shall not allow any hooks that execute user-provided code as `root`.
 
 [command executor]: https://github.com/fubarnetes/guardian/wiki/CommandExecutor
+[webhook executor]: https://github.com/fubarnetes/guardian/wiki/WebhookExecutor
 [libjail-rs]: https://github.com/fubarnetes/libjail-rs
 [waitid(2)]: https://www.freebsd.org/cgi/man.cgi?query=waitid&manpath=FreeBSD+12.0-RELEASE+and+Ports
