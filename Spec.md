@@ -44,7 +44,7 @@ Within the execution context of a hook, the jail state may be introspected and m
 
 Hook executors may be marked as `safe`. Hook executors marked as `safe` may only add hooks with `safe` exececutors to the jail, but may not mark other hook executors as `safe`. The `safe`ness of base executors cannot be changed. Hook executors not marked `safe` are `privileged`.
 
-Additional executors may be defined globally for all future spawned jails via the daemon domain socket or locally within the lifetime of a jail by privileged executors. This is a privileged operation, and may not be performed by `safe` executors.
+Additional executors may be defined globally for all future spawned jails via the daemon domain socket or locally within the lifetime of a jail by privileged executors. This is a privileged operation, and may not be performed by `safe` executors. This happens through **promotion** of an executor with additional arguments. Promotion semantics for each executor are described in the specification of the respective base executor.
 
 ### Pre-defined Hooks
 For convenience, pre-defined hook implementations shall be provided for:
